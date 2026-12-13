@@ -1,0 +1,18 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Python & Virtual Environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated runtime artifacts
+tokenizer*.json
+best_gpt.pt
+BigramLM/input.txt
+BigramLM/tokenizer*.json
