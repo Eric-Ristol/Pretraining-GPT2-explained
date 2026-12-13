@@ -80,8 +80,8 @@ Keep this diagram open while reading [`gpt_2.py`](gpt_2.py).
 ### 1. Clone & Set Up an Environment
 
 ```bash
-git clone https://github.com/Eric-Ristol/gpt2-from-scratch-explained.git
-cd gpt2-from-scratch-explained
+git clone https://github.com/Eric-Ristol/Pretrained-GPT2-explained.git
+cd Pretrained-GPT2-explained
 python3 -m venv venv
 source venv/bin/activate        # Windows PowerShell: .\venv\Scripts\Activate.ps1
 ```
