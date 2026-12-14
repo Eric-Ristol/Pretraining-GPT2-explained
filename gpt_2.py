@@ -66,7 +66,7 @@ dropout = 0.2       # Randomly zeroes 20% of connections in the NN during traini
 # =============================================================================
 # 2. Cross-Platform Hardware Acceleration (Mac MPS / Windows & Linux GPUs / CPU)
 # I omitted TPUs since they are not very compatible with this training loop
-# You can skip this section on your first read, it just handles GPU setup and batch benchmarking. Jump to Section 5 for the GPT-2 architecture.
+# You can skip this section on your first read, it just handles GPU setup and batch benchmarking. Jump to Section 3
 # =============================================================================
 def get_device() -> torch.device:
     """Auto-detect the fastest available GPU across NVIDIA/AMD (CUDA/ROCm), Mac (MPS), Intel (XPU), DirectML, or CPU."""

@@ -36,19 +36,19 @@ Use this map while watching [Karpathy's video](https://www.youtube.com/watch?v=k
 58:26 – 1:19:15  Attention_mechanisms.ipynb (Q/K/V & notes)  ──▶ Applying it to the BigramLM ──▶  BigramLM/bigram_selfattention.py (Single-Head LM)
       │
       ▼
-1:19:15 – End+   gpt_2.py  +  GPT-2 Architecture.jpeg         (Full Multi-Head GPT-2 & beyond the video)
+1:19:15 – End+   gpt_2.py  +  GPT-2_Architecture.jpeg         (Full Multi-Head GPT-2 & beyond the video)
 ```
 
 | Video Timestamp | What Karpathy Covers | Go Here in This Repo | Notes & What's Added Here |
 | :--- | :--- | :--- | :--- |
-| [00:00](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=0s) – 07:52 | Intro: ChatGPT, Transformers, Shakespeare | *Watch & check* [`GPT-2 Architecture.jpeg`](GPT-2%20Architecture.jpeg) | Preview the final architecture you're building toward and compare with the original transformer arch to understand the differences. |
+| [00:00](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=0s) – 07:52 | Intro: ChatGPT, Transformers, Shakespeare | *Watch & check* [`GPT-2_Architecture.jpeg`](GPT-2_Architecture.jpeg) | Preview the final architecture you're building toward and compare with the original transformer arch to understand the differences. |
 | [07:52](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=472s) – 09:28 | Reading Tiny Shakespeare | [`BigramLM/bigram_noattention_allcompu.ipynb`](BigramLM/bigram_noattention_allcompu.ipynb) *(Sections 1–2)* | Auto-detects your GPU and downloads `input.txt` via Python `urllib` (no Linux-only `!wget`). |
 | [09:28](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=568s) – 14:27 | Tokenization & train/val split | [`BigramLM/bigram_noattention_allcompu.ipynb`](BigramLM/bigram_noattention_allcompu.ipynb) *(Sections 3–4)* | Flip `USE_BPE` (`True`/`False`) to feel the difference between 65 chars and a customizable Byte-Level BPE. |
 | [14:27](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=867s) – 22:11 | Batches & `block_size` | [`BigramLM/bigram_noattention_allcompu.ipynb`](BigramLM/bigram_noattention_allcompu.ipynb) *(Section 4)* | Descriptive names (`starting_points`, `input_batch`, `target_batch`) + explicit shape explanations. |
 | [22:11](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=1331s) – 42:13 | BigramLM, loss, generation & `estimate_loss()` | [`BigramLM/bigram_noattention_allcompu.ipynb`](BigramLM/bigram_noattention_allcompu.ipynb) *(Sections 5–6)* | Includes `estimate_loss()` and normalized `nats/char` right inside the notebook. *(Leave this notebook at `42:13`.)* |
 | [42:13](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=2533s) – 58:26 | Self-Attention toy math (v1 loop → v2 matmul → v3 softmax) | **Switch to** [`Attention_mechanisms.ipynb`](Attention_mechanisms.ipynb) *(Cells 1–6)* | Hands-on tensor math showing how lower-triangular masking (`tril`) + softmax perform causal averaging. |
 | [58:26](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=3506s) – 1:19:15 | Positional encodings, Self-Attention v4 (Q/K/V), 6 notes & scaling (`1/√d_k`) | Finish [`Attention_mechanisms.ipynb`](Attention_mechanisms.ipynb), then **switch to** [`BigramLM/bigram_selfattention.py`](BigramLM/bigram_selfattention.py) | Plain-English Q/K/V analogy + a standalone trainable single-head `SelfAttentionLM`. |
-| [1:19:15](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=4755s) – 1:47:11 | Multi-Head Attention, Feed-Forward, Residuals, Pre-LayerNorm, Dropout & Scaling | **Switch to** [`gpt_2.py`](gpt_2.py) *(Sections 5–6)* + [`GPT-2 Architecture.jpeg`](GPT-2%20Architecture.jpeg) | Keep the diagram open next to `gpt_2.py` — every layer (`ln1`, `sa`, `ln2`, `ffwd`, `ln_f`, `lm_head`) and residual `⊕` matches the code 1-to-1. |
+| [1:19:15](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=4755s) – 1:47:11 | Multi-Head Attention, Feed-Forward, Residuals, Pre-LayerNorm, Dropout & Scaling | **Switch to** [`gpt_2.py`](gpt_2.py) *(Sections 5–6)* + [`GPT-2_Architecture.jpeg`](GPT-2_Architecture.jpeg) | Keep the diagram open next to `gpt_2.py` — every layer (`ln1`, `sa`, `ln2`, `ffwd`, `ln_f`, `lm_head`) and residual `⊕` matches the code 1-to-1. |
 | [1:47:11](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6431s) – **Beyond** | nanoGPT wrap-up + upgrades past the video | Stay in [`gpt_2.py`](gpt_2.py) *(Sections 1–6)* | Goes past the video with **GELU**, **real tokenization**, **auto hardware tuning**, **early stopping**, and **checkpoint saving**. |
 
 ---
@@ -57,7 +57,7 @@ Use this map while watching [Karpathy's video](https://www.youtube.com/watch?v=k
 
 Keep this diagram open while reading [`gpt_2.py`](gpt_2.py).
 
-![GPT-2 Architecture](GPT-2%20Architecture.jpeg)
+![GPT-2 Architecture](GPT-2_Architecture.jpeg)
 
 ---
 
@@ -123,7 +123,7 @@ At the top of `BigramLM/bigram_noattention_allcompu.ipynb`, `BigramLM/bigram_sel
 │   └── bigram_selfattention.py            # Single-head causal self-attention LM (1:02–1:19)
 ├── Attention_mechanisms.ipynb             # Interactive attention math & Q/K/V playground (42:13–1:19)
 ├── gpt_2.py                               # Full annotated GPT-2 script (1:19–End+)
-├── GPT-2 Architecture.jpeg                # Visual architecture diagram mapped to gpt_2.py
+├── GPT-2_Architecture.jpeg                # Visual architecture diagram mapped to gpt_2.py
 ├── input.txt                              # Tiny Shakespeare dataset (~1.1 MB)
 └── requirements.txt                       # Python dependencies (torch, numpy, tokenizers, jupyter)
 ```
@@ -132,7 +132,7 @@ At the top of `BigramLM/bigram_noattention_allcompu.ipynb`, `BigramLM/bigram_sel
 
 ## Note on AI Usage
 
-In the spirit of transparency: I used AI as a productivity accelerator while building this. Specifically it was used to help draft some of the repetitive explanations and inline comments, generate the `GPT-2 Architecture.jpeg` diagram, adapt the cross-platform hardware detection (since I developed and tested this on a Mac), and brainstorm the dynamic `batch_size` scaling benchmark.
+In the spirit of transparency: I used AI as a productivity accelerator while building this. Specifically it was used to help draft some of the repetitive explanations and inline comments, generate the `GPT-2_Architecture.jpeg` diagram, adapt the cross-platform hardware detection (since I developed and tested this on a Mac), and brainstorm the dynamic `batch_size` scaling benchmark.
 
 That said, **every piece of code, diagram, and comment has been personally reviewed, understood, and curated by me** to make sure it actually helps learners follow along cleanly, though any suggestion/feedback is welcome.
 
