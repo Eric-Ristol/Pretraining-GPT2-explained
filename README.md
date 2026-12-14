@@ -75,6 +75,23 @@ Keep this diagram open while reading [`gpt_2.py`](gpt_2.py).
 
 ---
 
+## Results Comparison (Tiny Shakespeare)
+
+Real runs comparing Karpathy's original `v2.py` against this repo across Apple Silicon (Mac MPS) and Google Colab (Tesla T4):
+
+| Run | Tokenizer | Hardware & Auto Batch | Best Step | Raw Val Loss | Fair Comparison (`nats/char`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Karpathy (`v2.py`, ReLU)** | Char (`65`) | NVIDIA GPU (`64 × 1`) | `4500` | `1.4804` | `1.4804` |
+| **This repo (`gpt_2.py`, GELU)** | Char (`65`) | Mac MPS (`64 × 1`) | `3500` | `1.4850` | `1.4850` |
+| **This repo (`gpt_2.py`, GELU)** | Char (`65`) | Colab T4 (`8 × 8` accum) | `3500` | `1.4652` | `1.4652` |
+| **This repo (`gpt_2.py`, GELU)** | BPE (`2000`) | Mac MPS (`64 × 1`) | `1000` | `4.0432` | **`1.4156`** |
+| **This repo (`gpt_2.py`, GELU)** | BPE (`2000`) | Colab T4 (`8 × 8` accum) | `1000` | `4.0384` | **`1.4139`** |
+
+> **Why does BPE's raw loss (`~4.04`) look worse than character-level (`~1.48`)?**
+> Raw cross-entropy loss is measured **per token**, not per character. Predicting a ~2.86-character BPE chunk out of `2,000` choices naturally has a higher per-token loss than predicting `1` character out of `65`. Dividing by `chars_per_token` (`2.86`) puts both on the exact same per-character scale (`nats/char`), where BPE actually **beats** Karpathy (`1.41` vs `1.48`) — and peaks much earlier (step `1000` vs `4500`) because BPE compresses Tiny Shakespeare `2.86×` so each step covers more of the text. Notice also how Mac (`64 × 1`) and Colab T4 (`8 × 8` gradient accumulation) reach virtually identical validation loss!
+
+---
+
 ## Quick Start
 
 ### 1. Clone & Set Up an Environment

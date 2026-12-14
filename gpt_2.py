@@ -564,7 +564,10 @@ if __name__ == "__main__":
             # Pause every `eval_interval` steps (and on the very last step) to check real train/val progress
             if step % eval_interval == 0 or step == max_iters - 1:
                 losses = estimate_loss()
-                # Normalize loss per character so we can fairly compare BPE runs against character-level runs
+                # Don't be fooled if BPE's raw val loss (~4.0) looks way worse than Karpathy's char-level (~1.48)!
+                # Raw loss is per token: predicting a ~2.86-char chunk out of 2,000 choices naturally has a higher loss
+                # than predicting 1 char out of 65. Dividing by chars_per_token (`nats/char`) puts both on the same scale
+                # (BPE actually beats Karpathy at ~1.41 vs ~1.48 nats/char, and peaks earlier because BPE compresses the book ~2.86x).
                 val_nats_per_char = losses["val"] / chars_per_token
 
                 if losses["val"] < best_val_loss:
